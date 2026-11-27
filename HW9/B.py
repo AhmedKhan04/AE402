@@ -6,7 +6,7 @@ np.set_printoptions(precision=3, suppress=True)
 
 mu_E = 398600 
 transfer_time = 93 * 60
-print(f"transfer_time: {np.round(transfer_time, 3)}")
+print(f"orbit_time: {np.round(transfer_time, 3)} seconds")
 
 d_r_0 = np.array([7,0,-1]) * 1000 # km -> m 
 d_v_0 = np.array([-10,-10,-0.1])
@@ -31,7 +31,7 @@ sol = solve_ivp(ODE,(0, 15 * 60), np.array([d_r_0, d_v_0]).flatten())
 state_final = sol.y[:, -1]
 d_r_f = state_final[:3]
 d_v_f = state_final[3:]
-print(f"Final relative position (m): {d_r_f}")
-print(f"Final relative velocity (m): {d_v_f}")
-print(f"Distance: {np.round(np.linalg.norm(d_r_f) / 1000,3)}")
+print(f"final position: {d_r_f} m")
+print(f"final velocity: {d_v_f} m")
+print(f"distance {np.round(np.linalg.norm(d_r_f) / 1000,3)} km")
 
