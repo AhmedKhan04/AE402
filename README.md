@@ -1,4 +1,3 @@
 # AE402 at UIUC
 
-## Leo froze, realizing his rookie mistake. "Right. So... I should have slowed down to catch up?"
-\- a great philosopher 
+## So, Leo froze, realizing his rookie mistake. "Right. So... I should have slowed down to catch up?" The astrodynamics lead stared silently at his computer with 32 Gb of RAM that he did not let Sam Altman take, “Congratulations, Leo. You’ve just made the entire solar system witness your failure, and somewhere, a dead German physicist just sat up in his grave and screamed ‘AMATEURS!!’”. 
