@@ -16,8 +16,9 @@ import numpy as np
 from scipy.optimize import fsolve
 np.set_printoptions(precision=3, suppress=True)
 
-AU = 1.496e+8 # km 
-TU = 365/(2*np.pi)
+AU = 1.496e+8 # km  
+TU = np.sqrt(AU**3/ 9.906930564105492e20) # TU unit is AU**3/mu_sun in km^3/d^2
+print(f"TU:{TU}")
 
 pos_earth = np.array([1.190386338685324e8,8.886577991548955e7,3.845452046155930e3])/AU 
 pos_venus = np.array([-1.073335973692154e8,-7.393965232027010e6,6.096223037918333e6])/AU
