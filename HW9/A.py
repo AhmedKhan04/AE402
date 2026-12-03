@@ -1,6 +1,7 @@
 import numpy as np 
 import sympy as sp 
 import matplotlib.pyplot as plt 
+np.set_printoptions(precision=3, suppress=True)
 
 def get_period(mu,a):
     return 2 * np.pi * np.sqrt(a**3/mu)
@@ -58,4 +59,27 @@ print(f"v0_plus: {v0_plus}")
 print(f"v0_minus: {v0_minus}")
 print(f"vf_plus: {vf_plus}")
 print(f"vf_minus: {vf_minus}")
-print(f"total_DV: {total_DV}")
+print(f"total_DV: {np.round(total_DV, 3)}")
+
+
+#### plot the trajectory
+r_rel = np.zeros((3, 5000))
+t = np.linspace(0, transfer_time, 5000) # number of samples is 5000 for 15 minutes (15*60 seconds)
+for i, ti in enumerate(t):
+    r_rel[:, i] = (get_phi_rr(ti, n) @ d_r_0 + get_phi_rv(ti, n) @ v0_plus / 1000  )
+
+fig = plt.figure(figsize=(10, 7))
+ax = fig.add_subplot(111, projection='3d')
+
+ax.plot(r_rel[0],r_rel[1],r_rel[2], label="trajectory")
+
+ax.scatter(d_r_0[0], d_r_0[1], d_r_0[2],color="purple",s=50,label="Initial position")
+
+ax.scatter(r_rel[0, -1],r_rel[1, -1],r_rel[2, -1],color="blue",s=60,label="Final position")
+ax.set_xlabel("x (km)")
+ax.set_ylabel("y (km)")
+ax.set_zlabel("z (km)")
+
+ax.set_title("Trajectory in the LVLH Frame")
+ax.legend()
+plt.show()

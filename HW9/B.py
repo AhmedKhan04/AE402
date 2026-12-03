@@ -6,7 +6,7 @@ np.set_printoptions(precision=3, suppress=True)
 
 mu_E = 398600 
 transfer_time = 93 * 60
-print(f"orbit_time: {np.round(transfer_time, 3)} seconds")
+print(f"transfer_time: {np.round(transfer_time, 3)} seconds")
 
 d_r_0 = np.array([7,0,-1]) * 1000 # km -> m 
 d_v_0 = np.array([-10,-10,-0.1])
